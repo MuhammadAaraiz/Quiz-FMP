@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Page background */
+body {
+    background: #667eea;
+    min-height: 100vh;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+/* Header */
+.timer {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.timer h1 {
+    font-size: 30px;
+}
+
+#timer {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffeb3b;
+}
+
+/* Quiz box */
+.ques_div {
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Question */
+#ques {
+    font-size: 17px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+/* Options */
+.options {
+    display: none;
+}
+
+label {
+    display: block;
+    background: #f1f3ff;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+}
+
+/* Hover */
+label:hover {
+    background: #d4d5e2;
+}
+
+/* Selected option */
+.options:checked+label {
+    background: #667eea;
+    color: white;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+/* Media Queries for Responsiveness */
+@media screen and (max-width: 480px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .timer h1 {
+        font-size: 24px;
+    }
+
+    #timer {
+        font-size: 18px;
+    }
+
+    .ques_div {
+        padding: 15px;
+    }
+
+    #ques {
+        font-size: 16px;
+    }
+
+    label {
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 12px;
+    }
+}
+
+/* Leaderboard Specific Styles */
+.leaderboard_box {
+    background: white;
+    width: 95%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #667eea;
+    color: white;
+}
+
+.back_btn {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #667eea;
+    font-weight: bold;
+}

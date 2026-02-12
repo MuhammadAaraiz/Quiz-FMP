@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="timer">
+        <h1>Leaderboard</h1>
+    </div>
+
+    <!-- Leaderboard Table Container -->
+    <div class="leaderboard_box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody id="list"></tbody>
+        </table>
+        <a href="index.html" class="back_btn">← Back to Quiz</a>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <script>
+        // Firebase Configuration (Matching app.js)
+        var firebaseConfig = {
+            apiKey: "AIzaSyCAMe7ic9h5gXemv2DRXYPBgvbdgq0yJG4",
+            authDomain: "quiz-fmp-6aab0.firebaseapp.com",
+            databaseURL: "https://quiz-fmp-6aab0-default-rtdb.firebaseio.com",
+            projectId: "quiz-fmp-6aab0",
+            storageBucket: "quiz-fmp-6aab0.firebasestorage.app",
+            messagingSenderId: "592104059895",
+            appId: "1:592104059895:web:768094a0d3b49653a934f2"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        var quizRef = firebase.database().ref("quiz_results");
+
+        // Function: Fetch and display filtered leaderboard data
+        quizRef.on('value', (data) => {
+            const list = document.getElementById('list');
+            list.innerHTML = ''; // Clear current list
+
+            // Get data and convert to array
+            const results = Object.values(data.val() || {});
+
+            // Sort by score (descending)
+            results.sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
+
+            // Populate table rows
+            results.forEach(res => {
+                list.innerHTML += `<tr><td>${res.name}</td><td>${res.score}</td></tr>`;
+            });
+        });
+    </script>
+</body>
+
+</html>

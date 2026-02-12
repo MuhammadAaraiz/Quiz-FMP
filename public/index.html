@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="nextQues()">
+    <!-- Header Section -->
+    <div class="timer">
+        <h1>Quiz App</h1>
+        <h2 id="timer">2:00</h2>
+    </div>
+
+    <!-- Quiz Question and Options container -->
+    <div class="ques_div">
+        <p id="ques"></p>
+
+        <label class="option">
+            <input value="1" onclick="start()" type="radio" class="options" name="options">
+            <span id="opt1"></span>
+        </label>
+
+        <label class="option">
+            <input value="2" onclick="start()" type="radio" class="options" name="options">
+            <span id="opt2"></span>
+        </label>
+
+        <label class="option">
+            <input value="3" onclick="start()" type="radio" class="options" name="options">
+            <span id="opt3"></span>
+        </label>
+
+        <label class="option">
+            <input value="4" onclick="start()" type="radio" class="options" name="options">
+            <span id="opt4"></span>
+        </label>
+
+        <!-- Control Button -->
+        <button id="nxt_btn" disabled onclick="nextQues()">Next</button>
+    </div>
+</body>
+
+<!-- External Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script src="./app.js"></script>
+
+</html>
